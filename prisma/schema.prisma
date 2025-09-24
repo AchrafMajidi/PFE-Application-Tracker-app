@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Application {
+  id               Int       @id @default(autoincrement())
+  company          String
+  contactName      String
+  contactRole      String
+  contactLinkedin  String?
+  dateContacted    DateTime
+  response         String    @default("Pending")
+  followUpDate     DateTime?
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
